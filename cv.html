@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon CV | Mathis Candelier</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* En-tête */
+    header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 1.1rem 2rem;
+    }
+
+    nav {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #334155;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #2563eb;
+    }
+
+    /* Contenu principal en pleine largeur */
+    main {
+      flex: 1;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .cv-layout {
+      display: flex;
+      align-items: flex-start; /* Aligne tout en haut */
+      gap: 2.5rem;
+    }
+
+    /* Colonne de gauche : Grand aperçu PDF */
+    .cv-preview {
+      flex: 2.5;
+    }
+
+    .cv-preview iframe {
+      width: 100%;
+      height: 85vh;        /* Occupe 85% de la hauteur de l'écran */
+      min-height: 750px;   /* Assure une grande taille minimale */
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background-color: #ffffff;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      display: block;
+    }
+
+    /* Colonne de droite : Panneau latéral fixe au défilement */
+    .cv-sidebar {
+      flex: 1;
+      position: sticky;    /* Reste visible quand on fait défiler la page */
+      top: 2rem;
+      background-color: #ffffff;
+      padding: 2rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .cv-icon {
+      font-size: 2.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .cv-sidebar h1 {
+      font-size: 1.75rem;
+      margin-bottom: 0.85rem;
+      color: #0f172a;
+    }
+
+    .cv-sidebar p {
+      color: #475569;
+      line-height: 1.6;
+      margin-bottom: 1.75rem;
+    }
+
+    .btn-download {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 0.95rem 1.5rem;
+      background-color: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn-download:hover {
+      background-color: #1d4ed8;
+    }
+
+    .btn-download:active {
+      transform: scale(0.98);
+    }
+
+    /* Pied de page */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: #64748b;
+      font-size: 0.9rem;
+      border-top: 1px solid #e2e8f0;
+      background-color: #ffffff;
+      margin-top: 2rem;
+    }
+
+    /* Adaptation mobile */
+    @media (max-width: 900px) {
+      main {
+        padding: 1.25rem;
+      }
+
+      .cv-layout {
+        flex-direction: column;
+      }
+
+      .cv-preview,
+      .cv-sidebar {
+        width: 100%;
+        position: static;
+      }
+
+      .cv-preview iframe {
+        height: 600px;
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="index.html">← Retour à l'accueil</a>
+      <a href="index.html#contact">Me contacter</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="cv-layout">
+      <!-- Aperçu à gauche (plus large et beaucoup plus haut) -->
+      <div class="cv-preview">
+        <iframe src="CV_Mathis.pdf#view=FitH" title="Aperçu du CV de Mathis Candelier"></iframe>
+      </div>
+
+      <!-- Téléchargement à droite (aligné en haut dans une carte dédiée) -->
+      <aside class="cv-sidebar">
+        <div class="cv-icon">📄</div>
+        <h1>CV</h1>
+        <p>
+          Retrouvez l'ensemble de mes expériences, de mes formations et de mes 
+          compétences dans mon CV au format PDF.
+        </p>
+        <a href="CV_Mathis.pdf" download class="btn-download">
+          📥 Télécharger mon CV (PDF)
+        </a>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Mathis Candelier</p>
+  </footer>
+
+</body>
+</html>

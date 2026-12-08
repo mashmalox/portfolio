@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Mathis Candelier</title>
+    <style>
+        /* Variables CSS pour maintenir une charte graphique identique partout */
+        :root {
+            --primary-color: #1e3a8a; 
+            --secondary-color: #3b82f6;
+            --bg-color: #f8fafc;
+            --surface-color: #ffffff;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            color: var(--text-main);
+            background-color: var(--bg-color);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* Le header est rendu collant (sticky) pour rester visible quand on défile vers le bas */
+        header {
+            background-color: var(--surface-color);
+            padding: 1rem 2rem;
+            position: sticky; 
+            top: 0;
+            z-index: 100; /* Assure que le menu passe par-dessus les autres éléments */
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        nav {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap; /* Permet aux liens de passer à la ligne sur les petits écrans */
+        }
+
+        nav a {
+            text-decoration: none;
+            padding: 0.5rem 1.5rem;
+            color: var(--text-main);
+            font-weight: 500;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--primary-color);
+            color: var(--surface-color);
+        }
+
+        /* Utilisation d'une grille CSS (Grid) pour diviser la page en 2 colonnes (2/3 et 1/3) */
+        main {
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr; 
+            gap: 2rem;
+        }
+
+        /* Style commun pour toutes les boîtes de contenu de la page */
+        section, article, aside {
+            background-color: var(--surface-color);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Ces sections prennent toute la largeur de la grille (grid-column: 1 / -1) au lieu d'une seule colonne */
+        #a-propos, #contact, #teaser-cv {
+            grid-column: 1 / -1;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        h3 {
+            color: var(--text-main);
+        }
+
+        /* Personnalisation des puces de liste (remplacement par un rond bleu) */
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        ul li {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        ul li::before {
+            content: "•";
+            color: var(--secondary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* La barre latérale a un fond bleu avec du texte blanc */
+        aside {
+            background-color: var(--primary-color);
+            color: var(--surface-color);
+        }
+        
+        aside h3 {
+            color: var(--surface-color);
+            margin-top: 0;
+        }
+
+        /* Mise en forme de la zone d'informations de contact */
+        .contact-info {
+            background-color: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--primary-color); /* Barre bleue sur le côté gauche */
+        }
+
+        /* Formulaire de contact */
+        form { max-width: 600px; margin: 0 auto; }
+        
+        input[type="text"], input[type="email"], textarea, select {
+            width: 100%; 
+            padding: 0.8rem; 
+            margin-bottom: 1.2rem;
+            border: 1px solid var(--border-color); 
+            border-radius: 6px;
+            box-sizing: border-box; /* Assure que le padding ne dépasse pas la largeur définie */
+            font-family: inherit;
+        }
+
+        /* Contour bleu vif quand on clique sur un champ de saisie */
+        input:focus, textarea:focus, select:focus {
+            outline: none; border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        /* Boutons d'action */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--surface-color);
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            text-align: center;
+        }
+
+        .btn:hover { background-color: #1e40af; color: white; }
+        
+        .btn-outline {
+            background-color: #e2e8f0;
+            color: var(--text-main);
+        }
+        
+        .btn-outline:hover { background-color: #cbd5e1; color: var(--text-main); }
+
+        footer {
+            color: var(--text-muted);
+            background-color: var(--surface-color);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Media query pour rendre le site adaptatif (Responsive) sur mobile. 
+           Si l'écran fait moins de 768px, la grille passe sur une seule colonne au lieu de deux. */
+        @media (max-width: 768px) {
+            main { grid-template-columns: 1fr; }
+        }
+        #accueil{
+            max-width: 1000px;
+            margin: 0rem auto;
+            padding: 0 0rem;
+            display: grid;
+            grid-template-columns: 0fr 0fr; 
+            gap: 0rem;
+
+        }
+    </style>
+</head>
+<body>
+    <!-- En-tête avec les ancres de navigation (href="#id_de_la_section") -->
+    <header>
+        <nav>
+            <a href="#accueil">Accueil</a>
+            <a href="#a-propos">À propos</a>
+            <a href="cv.html">Mon CV</a> <!-- Ce lien pointe bien vers la page CV -->
+            <a href="projet.html">Projets</a>
+            <a href="#contact">Contact</a>
+            <a href="Veille.html">Veille</a>
+        </nav>
+    </header>
+    
+    <main>
+        
+        
+        <!-- Section de présentation -->
+         <nav b><section id="accueil"></section></nav>
+        <section id="a-propos">
+            <h2>À propos de moi</h2>
+            <p><strong>Mathis Candelier</strong></p> 
+            <p>Étudiant passionné par le développement, actuellement en préparation du bts SIO au Lycée Saint Remi.</p> 
+        </section>
+
+        <!-- Appel à l'action pour rediriger l'utilisateur vers la page CV -->
+        <section id="teaser-cv" style="text-align: center; background-color: #eff6ff; border-color: #bfdbfe;">
+            <h2>Mon Parcours</h2>
+            <p>Découvrez mes expériences professionnelles, mes stages et mes compétences en détail.</p>
+            <br>
+            <a href="cv.html" class="btn">Consulter et télécharger mon CV</a>
+        </section>
+
+        
+
+        <!-- Barre latérale contenant vos passions (colonne de droite sur ordinateur) -->
+        <aside>
+            <h3>Centres d'intérêt</h3>
+            <ul>
+                <li>Sport (Judo)</li>
+                <li>Culture Manga</li>
+            </ul>
+        </aside>
+
+        <!-- Formulaire et informations de contact -->
+        <section id="contact">
+            <h2>Contact</h2>
+            
+            <div class="contact-info">
+                <p>📍 55 Rue Octave Cayeux, 80136, Rivery</p>
+                <p>📞 06 99 87 00 68</p>
+                <p>✉️ buzzlemath@gmail.com</p>
+            </div>
+            
+
+            <!-- Balise form permettant de récolter des données utilisateur -->
+            <form action="" method="post">
+                <label for="nom">Nom :</label>
+                <input type="text" id="nom" name="nom" placeholder="Saisir votre nom" required>
+                
+                <label for="email">Email :</label>
+                <!-- type="email" force l'utilisateur à entrer un format d'adresse email valide -->
+                <input type="email" id="email" name="email" placeholder="Saisir votre email" required>
+                
+                <label for="sujet">Sujet :</label>
+                <select name="sujet" id="sujet">
+                    <option value="stage">Proposition de stage</option>
+                    <option value="emploi">Proposition d'emploi</option>
+                    <option value="autre">Autre</option>
+                </select>
+
+                <label for="message">Message :</label>
+                <textarea id="message" name="message" rows="5" placeholder="Votre message..." required></textarea>
+
+                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <button type="submit" class="btn">Envoyer</button>
+                    <!-- type="reset" permet de vider tous les champs du formulaire d'un seul clic -->
+                    <button type="reset" class="btn btn-outline">Annuler</button>
+                </div>
+            </form>
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2026 Mathis Candelier - Portfolio Professionnel</p>
+    </footer>
+</body>
+</html>
